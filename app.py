@@ -44,12 +44,13 @@ for i, feature in enumerate(feature_names):
             value=float(default_values[feature]),
             format="%.4f"
         )
-with columns[i % 3]:
-input_data[feature] = st.number_input(
-label=feature,
-value=float(default_values[feature]),
-format="%.4f"
-)
+        
+        with columns[i % 3]:
+        input_data[feature] = st.number_input(
+            label=feature,
+            value=float(default_values[feature]),
+            format="%.4f"
+        )
 #Prediction button
 
 if st.button("Predict Silica Concentration", type="primary"):
