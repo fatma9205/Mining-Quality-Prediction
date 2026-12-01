@@ -32,10 +32,18 @@ st.warning(
 st.header("Enter Mining Process Measurements")
 input_data = {}
 columns = st.columns(3)
+columns = st.columns(3)
+
 for i, feature in enumerate(feature_names):
-# Calculate engineered ratio separately
-if feature == "feed_silica_iron_ratio":
-continue
+    # Calculate engineered ratio separately
+    if feature == "feed_silica_iron_ratio":
+        continue
+    with columns[i % 3]:
+        input_data[feature] = st.number_input(
+            label=feature,
+            value=float(default_values[feature]),
+            format="%.4f"
+        )
 with columns[i % 3]:
 input_data[feature] = st.number_input(
 label=feature,
